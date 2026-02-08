@@ -22,6 +22,9 @@ type Config struct {
 	// API configuration
 	APITimeout   int `mapstructure:"api_timeout"`
 	APIRateLimit int `mapstructure:"api_rate_limit"`
+
+	// Shutdown configuration
+	ShutdownTimeout int `mapstructure:"shutdown_timeout"`
 }
 
 // LoadConfig loads configuration from .env file and environment variables.
@@ -82,6 +85,9 @@ func setDefaults(v *viper.Viper) {
 	// API defaults
 	v.SetDefault("api_timeout", 30)
 	v.SetDefault("api_rate_limit", 100)
+
+	// Shutdown defaults
+	v.SetDefault("shutdown_timeout", 10)
 }
 
 // validateConfig performs basic validation of configuration values
@@ -104,6 +110,10 @@ func validateConfig(cfg *Config) error {
 
 	if cfg.APIRateLimit < 0 {
 		return fmt.Errorf("api_rate_limit cannot be negative, got %d", cfg.APIRateLimit)
+	}
+
+	if cfg.ShutdownTimeout < 0 {
+		return fmt.Errorf("shutdown_timeout cannot be negative, got %d", cfg.ShutdownTimeout)
 	}
 
 	return nil
