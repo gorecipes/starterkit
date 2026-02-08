@@ -15,7 +15,7 @@ func main() {
 
 	// Root handler
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Welcome! Try visiting /hello"))
+		w.Write([]byte("Hot reload is working!"))
 	})
 
 	log.Println("Server starting on :8880")
