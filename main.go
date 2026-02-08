@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -11,6 +12,13 @@ import (
 )
 
 func main() {
+	// Load configuration from .env file and environment variables
+	// System environment variables will override .env file values
+	cfg, err := LoadConfig()
+	if err != nil {
+		log.Fatalf("Failed to load configuration: %v", err)
+	}
+
 	mux := http.NewServeMux()
 
 	// Hello world handler using Go 1.22 method-based routing
@@ -23,14 +31,20 @@ func main() {
 		w.Write([]byte("Hot reload is working!"))
 	})
 
+	// Log configuration
+	if cfg.Debug {
+		log.Printf("Debug mode enabled")
+		log.Printf("Configuration: %s:%d", cfg.Host, cfg.Port)
+	}
+
 	server := &http.Server{
-		Addr:    ":8880",
+		Addr:    fmt.Sprintf(":%d", cfg.Port),
 		Handler: mux,
 	}
 
 	// Start server in a goroutine
 	go func() {
-		log.Println("Server starting on :8880")
+		log.Printf("Server starting on :%d\n", cfg.Port)
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("Server error: %v", err)
 		}
