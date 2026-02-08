@@ -3,3 +3,5 @@ starterkit
 # Air hot reload
 tmp/
 build-errors.log
+
+.env
