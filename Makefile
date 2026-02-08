@@ -14,7 +14,7 @@ tidy:
 	go mod tidy
 
 build:
-	go build -o $(BINARY_NAME) main.go
+	go build -o $(BINARY_NAME)
 
 test:
 	go test -v ./...
