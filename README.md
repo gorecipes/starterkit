@@ -20,7 +20,7 @@ This means you can override any .env file value by setting a system environment 
 
 2. Edit `.env` with your desired values:
    ```
-   PORT=8080
+   PORT=8880
    HOST=localhost
    DEBUG=true
    ```
